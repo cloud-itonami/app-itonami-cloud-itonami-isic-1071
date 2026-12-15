@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1071
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bakeryproductscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1071")
+  (:iri-base "https://itonami.cloud/ns/bakery-products-coordination#")
+
+  (class :bakery-products-coordination/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/batchId)
+    (:required [:bakery-products-coordination/batchId :bakery-products-coordination/productType :bakery-products-coordination/formulationRecipeId :bakery-products-coordination/plannedQuantityKg :bakery-products-coordination/actualQuantityKg :bakery-products-coordination/status :bakery-products-coordination/shipmentId :bakery-products-coordination/entryId])
+    (:invariant "The advisor must never directly actuate mixing or baking equipment; all recommendations are advisory only.")
+    (:meaning "Sealed LLM advisor that recommends batch formulation, scheduling, and logistics decisions based on production history and compliance rules."))
+
+  (class :bakery-products-coordination/FormulationRecipe
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/recipeId)
+    (:required [:bakery-products-coordination/recipeId :bakery-products-coordination/recipeName :bakery-products-coordination/ingredientList :bakery-products-coordination/mixingDurationMin :bakery-products-coordination/bakingTempCelsius :bakery-products-coordination/bakingDurationMin :bakery-products-coordination/allergenFlags :bakery-products-coordination/batchId])
+    (:invariant "The governor operates independently of the advisor and has veto authority over any proposed action.")
+    (:meaning "Independent enforcement layer that validates advisor recommendations against food safety regulations, allergen rules, and labor compliance b"))
+
+  (class :bakery-products-coordination/InspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/inspectionId)
+    (:required [:bakery-products-coordination/inspectionId :bakery-products-coordination/batchId :bakery-products-coordination/moisturePercent :bakery-products-coordination/measuredWeightKg :bakery-products-coordination/allergenLabelVerified :bakery-products-coordination/passResult :bakery-products-coordination/inspectedAt])
+    (:invariant "Ledger entries are cryptographically hashed and immutable once written; no entry may be modified or deleted.")
+    (:meaning "Immutable, append-only ledger backed by MemStore or DatomicStore that records every pipeline event for regulatory traceability."))
+
+  (class :bakery-products-coordination/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/scheduleId)
+    (:required [:bakery-products-coordination/scheduleId :bakery-products-coordination/equipmentId :bakery-products-coordination/maintenanceType :bakery-products-coordination/scheduledDate :bakery-products-coordination/completedDate :bakery-products-coordination/technicianId :bakery-products-coordination/isUrgent :bakery-products-coordination/entryId])
+    (:invariant "The pipeline must interrupt before request-approval events and support checkpoint-based human-in-the-loop resume.")
+    (:meaning "LangGraph-compiled StateGraph implementing the intake → advise → govern → decide → commit | request-approval → commit | hold pipeline with c"))
+
+  (class :bakery-products-coordination/LogisticsShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/shipmentId)
+    (:required [:bakery-products-coordination/shipmentId :bakery-products-coordination/destinationFacility :bakery-products-coordination/totalWeightKg :bakery-products-coordination/carrierId :bakery-products-coordination/shippedAt :bakery-products-coordination/deliveredAt :bakery-products-coordination/temperatureControlled])
+    (:invariant "No automated action in this ontology may alter food-safety certification status or directly control oven/mixing-line hardware.")
+    (:meaning "Explicit boundary ensuring that food-safety certification authority and direct equipment control remain exclusive to licensed bakery plant s"))
+
+  (class :bakery-products-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-products-coordination/DomainGovernedArtifact])
+    (:primary-key :bakery-products-coordination/entryId)
+    (:required [:bakery-products-coordination/entryId :bakery-products-coordination/eventType :bakery-products-coordination/actorId :bakery-products-coordination/payloadHash :bakery-products-coordination/occurredAt :bakery-products-coordination/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit record capturing every decision, approval, and state transition in the coordination pipeline."))
+
+  (relation :bakery-products-coordination/batchContainsRecipe
+    (:from :bakery-products-coordination/ProductionBatch)
+    (:to :bakery-products-coordination/FormulationRecipe)
+    (:foreign-key :bakery-products-coordination/batchId))
+
+  (relation :bakery-products-coordination/batchHasInspection
+    (:from :bakery-products-coordination/ProductionBatch)
+    (:to :bakery-products-coordination/InspectionRecord)
+    (:foreign-key :bakery-products-coordination/batchId))
+
+  (relation :bakery-products-coordination/shipmentContainsBatch
+    (:from :bakery-products-coordination/LogisticsShipment)
+    (:to :bakery-products-coordination/ProductionBatch)
+    (:foreign-key :bakery-products-coordination/shipmentId))
+
+  (relation :bakery-products-coordination/auditLedgerCoversBatch
+    (:from :bakery-products-coordination/AuditLedgerEntry)
+    (:to :bakery-products-coordination/ProductionBatch)
+    (:foreign-key :bakery-products-coordination/entryId))
+
+  (relation :bakery-products-coordination/auditLedgerCoversMaintenance
+    (:from :bakery-products-coordination/AuditLedgerEntry)
+    (:to :bakery-products-coordination/MaintenanceSchedule)
+    (:foreign-key :bakery-products-coordination/entryId))
+
+  (action :bakery-products-coordination/log-production-batch
+    (:target :bakery-products-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production batch record with formulation details, planned quantity, and lifecycle status transition."))
+
+  (action :bakery-products-coordination/schedule-maintenance
+    (:target :bakery-products-coordination/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new maintenance schedule entry for plant equipment, specifying type, date, and urgency flag."))
+
+  (action :bakery-products-coordination/flag-food-safety-hold
+    (:target :bakery-products-coordination/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a food safety hold on a production batch, preventing shipment until inspection and compliance are verified."))
+
+  (action :bakery-products-coordination/dispatch-shipment
+    (:target :bakery-products-coordination/LogisticsShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a finished-product logistics shipment, linking qualified batches to a carrier and destination."))
+
+  (action :bakery-products-coordination/approve-human-in-the-loop
+    (:target :bakery-products-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a human operator approval for a pipeline event that was held pending review, resuming the StateGraph checkpoint."))
+
+)
