@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1071SchemeEntry } from './Isic1071SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InspectionRecord {
+export namespace Isic1071Receipt {
   export type PropertyKeys =
-    | 'allergenLabelVerified'
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'measuredWeightKg'
-    | 'moisturePercent'
-    | 'passResult'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1071SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllergenLabelVerified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allergenLabelVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatchId'
-     */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace InspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredWeightKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredWeightKg: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoisturePercent'
+     *   display name: 'RootCid'
      */
-    readonly moisturePercent: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassResult'
+     *   display name: 'SchemeEntryId'
      */
-    readonly passResult: $PropType['boolean'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace InspectionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InspectionRecord, InspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1071Receipt, Isic1071Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionRecord.Props = keyof InspectionRecord.Props,
-  > = $Osdk.Instance<InspectionRecord, OPTIONS, K>;
+    K extends keyof Isic1071Receipt.Props = keyof Isic1071Receipt.Props,
+  > = $Osdk.Instance<Isic1071Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InspectionRecord.Props = keyof InspectionRecord.Props,
+    K extends keyof Isic1071Receipt.Props = keyof Isic1071Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InspectionRecord extends $ObjectTypeDefinition {
+export interface Isic1071Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InspectionRecord';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isic1071Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InspectionRecord.ObjectSet;
-    props: InspectionRecord.Props;
-    linksType: InspectionRecord.Links;
-    strictProps: InspectionRecord.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'InspectionRecord';
-    description: 'An inspection event capturing moisture content, weight verification, and allergen labeling compliance for a production batch.';
-    displayName: 'Inspection Record';
+    objectSet: Isic1071Receipt.ObjectSet;
+    props: Isic1071Receipt.Props;
+    linksType: Isic1071Receipt.Links;
+    strictProps: Isic1071Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1071Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1071.';
+    displayName: 'ISIC-1071 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface InspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1071SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllergenLabelVerified'
+       *   display name: 'CanonicalTargetId'
        */
-      allergenLabelVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatchId'
-       */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface InspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'ReceiptId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredWeightKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoisturePercent'
+       *   display name: 'RootCid'
        */
-      moisturePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassResult'
+       *   display name: 'SchemeEntryId'
        */
-      passResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface InspectionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InspectionRecord';
+    rid: 'ri.Isic1071Receipt';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InspectionRecord = {
+export const Isic1071Receipt = {
   type: 'object',
-  apiName: 'InspectionRecord',
+  apiName: 'Isic1071Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InspectionRecord',
+    rid: 'ri.Isic1071Receipt',
   },
-} satisfies InspectionRecord & { internalDoNotUseMetadata: { rid: string } } as InspectionRecord;
+} satisfies Isic1071Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1071Receipt;

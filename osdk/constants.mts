@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1071" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-107-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.bakeryproductscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1071" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1071" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Bakery Products Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Distributed actor ontology for autonomous, compliant coordination of bakery-products manufacturing plant operations across batch formulation, baking, inspection, allergen labeling, and finished-produc" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/bakery-products-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1071 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1071: cloud-itonami-isic-1071: Bakery Products Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1071ToRepositoryAnchor",
+    "fromObject": "Isic1071SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1071ToCanonicalParent",
+    "fromObject": "Isic1071SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1071-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProductionBatch": "batchId",
-  "FormulationRecipe": "recipeId",
-  "InspectionRecord": "inspectionId",
-  "MaintenanceSchedule": "scheduleId",
-  "LogisticsShipment": "shipmentId",
-  "AuditLedgerEntry": "entryId"
+  "Isic1071SchemeEntry": "schemeEntryId",
+  "Isic1071ConceptNode": "conceptNodeId",
+  "Isic1071CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1071Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-production-batch": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1071SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-maintenance": {
-    "objectType": "MaintenanceSchedule",
-    "primaryKey": "scheduleId"
+  "register-concept-node": {
+    "objectType": "Isic1071ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-food-safety-hold": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "batchId"
-  },
-  "dispatch-shipment": {
-    "objectType": "LogisticsShipment",
-    "primaryKey": "shipmentId"
-  },
-  "approve-human-in-the-loop": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1071CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
