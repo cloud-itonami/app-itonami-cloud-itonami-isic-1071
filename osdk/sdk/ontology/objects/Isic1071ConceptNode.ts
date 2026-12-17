@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1071SchemeEntry } from './Isic1071SchemeEntry.js';
+import type { Isic1071CrosswalkEdge } from './Isic1071CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,52 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FormulationRecipe {
+export namespace Isic1071ConceptNode {
   export type PropertyKeys =
-    | 'allergenFlags'
-    | 'bakingDurationMin'
-    | 'bakingTempCelsius'
-    | 'batchId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingredientList'
-    | 'mixingDurationMin'
-    | 'recipeId'
-    | 'recipeName'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly recipe: $SingleLinkAccessor<ProductionBatch>;
+    readonly crosswalkEdges: Isic1071CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1071SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllergenFlags'
+     *   display name: 'CanonicalLabel'
      */
-    readonly allergenFlags: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BakingDurationMin'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bakingDurationMin: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BakingTempCelsius'
+     *   display name: 'ClassificationCode'
      */
-    readonly bakingTempCelsius: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,27 +91,33 @@ export namespace FormulationRecipe {
     /**
      *   property status: active
      *
-     *   display name: 'IngredientList'
+     *   display name: 'HierarchyDepth'
      */
-    readonly ingredientList: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MixingDurationMin'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mixingDurationMin: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipeId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly recipeId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipeName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace FormulationRecipe {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FormulationRecipe, FormulationRecipe.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1071ConceptNode, Isic1071ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulationRecipe.Props = keyof FormulationRecipe.Props,
-  > = $Osdk.Instance<FormulationRecipe, OPTIONS, K>;
+    K extends keyof Isic1071ConceptNode.Props = keyof Isic1071ConceptNode.Props,
+  > = $Osdk.Instance<Isic1071ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FormulationRecipe.Props = keyof FormulationRecipe.Props,
+    K extends keyof Isic1071ConceptNode.Props = keyof Isic1071ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FormulationRecipe extends $ObjectTypeDefinition {
+export interface Isic1071ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FormulationRecipe';
-  primaryKeyApiName: 'recipeId';
+  apiName: 'Isic1071ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FormulationRecipe.ObjectSet;
-    props: FormulationRecipe.Props;
-    linksType: FormulationRecipe.Links;
-    strictProps: FormulationRecipe.StrictProps;
-    requiredProps: 'recipeId';
-    apiName: 'FormulationRecipe';
-    description: 'A standardized recipe defining ingredient ratios, mixing parameters, and baking specifications for a bakery product.';
-    displayName: 'Formulation Recipe';
+    objectSet: Isic1071ConceptNode.ObjectSet;
+    props: Isic1071ConceptNode.Props;
+    linksType: Isic1071ConceptNode.Links;
+    strictProps: Isic1071ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1071ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1071 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,42 +169,43 @@ export interface FormulationRecipe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recipe: $ObjectMetadata.Link<ProductionBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1071CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1071SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recipeId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllergenFlags'
+       *   display name: 'CanonicalLabel'
        */
-      allergenFlags: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BakingDurationMin'
+       *   display name: 'CanonicalTargetId'
        */
-      bakingDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BakingTempCelsius'
+       *   display name: 'ClassificationCode'
        */
-      bakingTempCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ConceptNodeId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +233,33 @@ export interface FormulationRecipe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngredientList'
+       *   display name: 'HierarchyDepth'
        */
-      ingredientList: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MixingDurationMin'
+       *   display name: 'OntologyVerificationState'
        */
-      mixingDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipeId'
+       *   display name: 'ParentConceptCode'
        */
-      recipeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipeName'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface FormulationRecipe extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FormulationRecipe';
+    rid: 'ri.Isic1071ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'recipeId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FormulationRecipe = {
+export const Isic1071ConceptNode = {
   type: 'object',
-  apiName: 'FormulationRecipe',
+  apiName: 'Isic1071ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recipeId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FormulationRecipe',
+    rid: 'ri.Isic1071ConceptNode',
   },
-} satisfies FormulationRecipe & { internalDoNotUseMetadata: { rid: string } } as FormulationRecipe;
+} satisfies Isic1071ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1071ConceptNode;
